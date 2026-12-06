@@ -17,22 +17,14 @@ public class Controller {
         this.repo = repo;
         this.displayFlag = displayFlag;
     }
-    public PrgState  oneStep(PrgState state) throws MyException{
-        var stack = state.getExeStack();
-        if(stack.isEmpty())
-            throw new StatementException("Program stack is empty");
-        IStmt crtStmt = stack.pop();
-        crtStmt.execute(state);
-        return state;
 
-    }
 
     public void allStep() throws MyException {
         PrgState prg = repo.getCrtPrg();
         repo.logPrgStateExec();
         display(prg);
         while(!prg.getExeStack().isEmpty()){
-            oneStep(prg);
+            prg.oneStep();
             repo.logPrgStateExec();                      // before the garbage collection
             prg.getHeap().setContent(GarbageCollector.safeGarbageCollector(
                     GarbageCollector.getAddrFromSymTable(prg.getSymTable().toMap().values()),

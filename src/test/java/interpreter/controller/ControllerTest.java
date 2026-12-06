@@ -24,6 +24,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -32,6 +33,8 @@ class ControllerTest {
     @TempDir
     Path dir;
 
+
+
     private  PrgState run(IStmt program) throws MyException{
         PrgState state = PrgState.of(program);
         var repo = new Repository(state, dir.resolve("log.txt").toString());
@@ -39,6 +42,41 @@ class ControllerTest {
         return state;
 
     }
+
+    @Test
+    void idsAreDistinct(){
+        PrgState a = PrgState.of(new NopStmt());
+        PrgState b = PrgState.of(new NopStmt());
+
+        assertNotEquals(a.getId(),b.getId());
+
+    }
+
+    @Test
+    void isNotCompletedUntillStackEmpty() throws MyException{
+        PrgState state = PrgState.of(new NopStmt());
+        assertTrue(state.isNotCompleted());
+        state.oneStep();
+        assertFalse(state.isNotCompleted());
+
+
+    }
+
+    @Test
+    void oneStepOnEmptyStackThrows() throws MyException{
+        PrgState state = PrgState.of(new NopStmt());
+        state.oneStep();
+        assertThrows(StatementException.class,state::oneStep);
+    }
+
+    @Test
+    void oneStepRunsTheTopStatement() throws MyException {
+        PrgState state = PrgState.of(new NopStmt());
+        assertEquals(Optional.empty(), state.oneStep());    // nop creates no thread
+        assertTrue(state.getExeStack().isEmpty());
+    }
+
+
     @Test
     void example2PrintsEighteen() throws MyException{
         PrgState state = run(Examples.EX2);
@@ -46,20 +84,7 @@ class ControllerTest {
         assertEquals(new IntValue(18), state.getOut().get(0));
     }
 
-    @Test
-    void oneStepOnEmptyStackThrowsException() {
-        PrgState state = PrgState.of(new NopStmt());
-        Controller ctrl = new Controller(new Repository(state ,dir.resolve("log.txt").toString()), false);
-        try{
-            ctrl.oneStep(state); // runs nopstmt
-            assertThrows(StatementException.class, () -> ctrl.oneStep(state));
 
-        }
-        catch (MyException e) {
-            fail("Unexpected error");
-        }
-
-    }
 
     @Test
     void fileExampleReadsBothNumbersAndClosesFile() throws Exception{
