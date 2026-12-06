@@ -8,10 +8,12 @@ import interpreter.model.exp.IExp;
 import interpreter.model.value.BoolValue;
 import interpreter.model.value.IValue;
 
+import java.util.Optional;
+
 public record IfStmt(IExp cond, IStmt thenS, IStmt elseS)  implements IStmt{
 
     @Override
-    public PrgState execute(PrgState state) throws MyException {
+    public Optional<PrgState> execute(PrgState state) throws MyException {
         IValue condValue = cond.eval(state.getSymTable(), state.getHeap());
         if (condValue instanceof BoolValue boolVal) {
             IStack<IStmt> stack = state.getExeStack();
@@ -20,7 +22,7 @@ public record IfStmt(IExp cond, IStmt thenS, IStmt elseS)  implements IStmt{
             else
                 stack.push(elseS);
 
-            return state;
+            return Optional.empty();
         }
         else
             throw new StatementException("Condition in if is not bool");

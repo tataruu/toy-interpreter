@@ -22,7 +22,8 @@ public class Controller {
         if(stack.isEmpty())
             throw new StatementException("Program stack is empty");
         IStmt crtStmt = stack.pop();
-        return crtStmt.execute(state);
+        crtStmt.execute(state);
+        return state;
 
     }
 
