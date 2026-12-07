@@ -42,4 +42,23 @@ class MyDictionaryTest {
         assertThrows(ADTException.class, () -> dict.remove("missing"));
     }
 
+
+    @Test
+    void  copyHasTheSameEntries() throws  ADTException {
+        IDictionary<String, IValue> original = new MyDictionary<>();
+        original.put("v", new IntValue(10));
+        IDictionary<String, IValue> copy =original.copy();
+        assertEquals(new IntValue(10), copy.lookup("v"));
+        assertNotSame(original,copy);
+
+    }
+
+    @Test
+    void changingTheCopyDoesNotChangeTheOriginal() throws ADTException {
+        IDictionary<String, IValue> original = new MyDictionary<>();
+        original.put("v", new IntValue(10));
+        IDictionary<String, IValue> copy = original.copy();
+        copy.update("v", new IntValue(32));
+        assertEquals(new IntValue(10), original.lookup("v"));
+    }
 }

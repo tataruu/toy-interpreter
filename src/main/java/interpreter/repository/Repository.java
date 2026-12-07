@@ -20,8 +20,7 @@ public class Repository implements  IRepository {
         this.logFilePath = logFilePath;
     }
 
-    @Override
-    public List getCrtPrg() {
+    public List<PrgState> getPrgList() {
         return new ArrayList<>(prgList);
     }
 

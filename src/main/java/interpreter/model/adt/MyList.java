@@ -11,28 +11,28 @@ public class MyList<T> implements IList<T> {
     }
 
     @Override
-    public void add(T elem){
+    public synchronized void add(T elem){
         list.add(elem);
     }
 
     @Override
-    public T get(int index){
+    public synchronized T get(int index){
         return list.get(index);
 
     }
 
     @Override
-    public int size(){
+    public synchronized int size(){
         return list.size();
     }
 
     @Override
-    public String toString(){
+    public synchronized String toString(){
         return list.toString();
     }
 
     @Override
-    public List<T> toList() {
+    public synchronized List<T> toList() {
         return List.copyOf(list);
     }
 
