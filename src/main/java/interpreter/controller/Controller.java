@@ -47,8 +47,7 @@ public class Controller {
 
     void oneStepForAllPrg(List<PrgState> prgList) throws MyException, InterruptedException {
         for (PrgState prg : prgList){
-            repo.logPrgStateExec(prg);
-            display(prg);                           // before the step
+            repo.logPrgStateExec(prg);// before the step
         }
 
         List<Callable<Optional<PrgState>>> callList = prgList.stream()
@@ -66,7 +65,10 @@ public class Controller {
         }
         prgList.addAll(newPrgList);                                 // the new threads
 
-        for (PrgState prg : prgList) repo.logPrgStateExec(prg);     // after the step
+        for (PrgState prg : prgList){
+            repo.logPrgStateExec(prg);
+            display(prg);       // after the step
+        }
         repo.setPrgList(prgList);
     }
 
