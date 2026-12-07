@@ -4,6 +4,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import java.util.concurrent.Executors;
+import java.util.stream.IntStream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -36,6 +38,15 @@ class MyListTest {
         list.add(20);
         assertEquals(List.of(10,20),list.toList());
 
+    }
+
+    @Test
+    void concurrentAddsToTheOutputListAreAllKept() {
+        IList<Integer> out = new MyList<>();
+        try (var executor = Executors.newFixedThreadPool(8)) {
+            IntStream.range(0, 10_000).forEach(i -> executor.submit(() -> out.add(i)));
+        }
+        assertEquals(10_000, out.size());
     }
 
 }
