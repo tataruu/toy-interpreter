@@ -111,12 +111,12 @@ public class PrgState {
     @Override
     public String toString(){
         return "--------------------------\n" +
+                "Id: " + id + "\n" +
                 "Execution Stack:\n" + exeStack.toString() + "\n" +
                 "Symbol Table:\n" + symTable.toString() + "\n" +
                 "Output List:\n" + out.toString() + "\n" +
                 "File Table:\n" + fileTable.toMap().keySet() + "\n" +
                 "Heap:\n" + heap.toString() + "\n"+
-                "Id: " + id + "\n" +
                 "--------------------------\n";
     }
 
